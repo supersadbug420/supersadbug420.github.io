@@ -130,7 +130,6 @@ blockquote:hover {
 /*root>>>>>>>>>>>>>>>>*/
 
 :root {
-  /* Text Colors: */
   --black: black;
   --white: white;
   --bone: #c3c3a7;
@@ -182,7 +181,7 @@ a:focus {
 }
 
 .layout {
-  width: 1300px;
+  width: 1500px;
   display: grid;
   grid-gap: 15px;
   grid-template: "header header" auto "leftSidebar main" auto "footer footer" auto / var(--sidebarwidth) auto;
