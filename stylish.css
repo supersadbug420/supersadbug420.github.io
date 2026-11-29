@@ -1,0 +1,616 @@
+* {
+    box-sizing: border-box;
+}
+
+blockquote {
+    background-color: rgb(233, 10, 10); 
+    color: rgb(233, 10, 10);
+    border-radius: 15px;
+    padding: 3px 5px 5px 20px;
+    box-shadow: 0px 0px 10px rgb(233, 10, 10);
+}
+
+.topborder {
+    width: 100%; 
+    height: 50px; 
+    background-color: rgb(233, 10, 10); 
+    align-items: center;
+    justify-content: center; 
+    box-shadow: 0px 0px 20px rgb(233, 10, 10); 
+    padding-top: 8px;
+}
+
+.mainlog {
+    transition: transform 0.4s ease-in-out;
+    scale: 1;
+}
+
+.mainlog:hover {
+    transform: scale(1.03);
+}
+
+/*LOL*/
+
+/* -------------------------------------------------------- */
+/* VARIABLES */
+/* -------------------------------------------------------- */
+
+
+
+
+/* Variables are used like this: var(--text-color) */
+:root {
+  /* Background Colors: */
+  --background-color: black;
+  --content-background-color: black;
+  --sidebar-background-color: black;
+
+  /* Text Colors: */
+  --black: black;
+  --white: white;
+  --bone: #c3c3a7;
+  --red: rgb(214, 0, 28);
+  --text-color: rgb(233, 10, 10);
+  --sidebar-text-color: rgb(0, 0, 0);
+
+  /* Text: */
+  --font: 'Gochi Hand';
+  --heading-font: 'Press Start 2P', sans-serif;
+  --font-size: 14px;
+
+  /* Other Settings: */
+  --margin: 10px;
+  --padding: 20px;
+  --border: 3px dashed rgb(214, 0, 28);
+  --roundborders: 10px;
+  --sidebarwidth: 300px;
+}
+
+/* -------------------------------------------------------- */
+/* BASICS */
+/* -------------------------------------------------------- */
+
+body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  font-size: 12px;
+  margin-top: 10px;
+  padding: 20px;
+  color: var(--red);
+  font-family: 'Gochi Hand';
+  line-height: 1.5;
+  background: black;
+}
+
+::selection {
+  /* (Text highlighted by the user) */
+  background: rgba(204, 12, 31, 0.393);
+}
+
+mark {
+  /* Text highlighted by using the <mark> element */
+  text-shadow: 1px 1px 4px rgb(214, 0, 28);
+  background-color: black;
+  color: rgb(214, 0, 28);
+}
+
+/* Links: */
+a {
+  text-decoration: underline;
+  font-family: 'Gochi Hand';
+}
+
+a,
+a:visited {
+  text-decoration: none;
+  color: var(--bone);
+}
+
+a:hover,
+a:focus {
+  color: var(--white);
+  text-decoration: underline;
+  text-shadow: 0px 0px 10px var(--white);
+}
+
+/* -------------------------------------------------------- */
+/* LAYOUT */
+/* -------------------------------------------------------- */
+
+.layout {
+  width: 1300px;
+  display: grid;
+  grid-gap: 15px;
+  grid-template: "header header" auto "leftSidebar main" auto "footer footer" auto / var(--sidebarwidth) auto;
+  /* Confused by the grid? Check out my tutorial: https://petrapixel.neocities.org/coding/positioning-tutorial#grid */
+}
+
+main {
+  grid-area: main;
+  overflow-y: auto;
+  padding: 30px;
+  background: var(--black);
+  border: var(--border);
+  border-radius: var(--roundborders);
+  box-shadow: 0px 0px 10px var(--red);
+}
+
+/* -------------------------------------------------------- */
+/* HEADER */
+/* -------------------------------------------------------- */
+
+header {
+  grid-area: header;
+  font-size: 1.1em;
+  border: var(--border);
+  border-radius: var(--roundborders);
+  background: var(--black);
+  box-shadow: 0px 0px 10px var(--red);
+}
+
+.headercontent {
+  display: flex;
+  padding: 30px;
+  text-align: center;
+}
+
+.headertitle {
+  font-family: 'Press Start 2P';
+  font-size: 3em;
+  font-weight: bold;
+  text-shadow: 0px 0px 10px var(--red);
+}
+
+.headernav {
+  display: flex;
+  margin-left: 10em;
+  text-align: center;
+  padding: 30px;
+}
+
+.headerimage img {
+  width: 100%;
+  height: auto;
+}
+
+/* -------------------------------------------------------- */
+/* SIDEBARS */
+/* -------------------------------------------------------- */
+
+aside {
+  grid-area: aside;
+  border: var(--border);
+  border-radius: var(--roundborders);
+  overflow: hidden;
+  background: var(--black);
+  padding: var(--padding);
+  color: var(--red);
+  box-shadow: 0px 0px 10px var(--red);
+}
+
+.leftsidebar {
+  grid-area: leftSidebar;
+}
+
+.sidebartitle {
+  font-weight: bold;
+  font-size: 1.2em;
+  font-family: 'Press Start 2P';
+  color: rgb(233, 10, 10);
+}
+
+.sidebarsection:not(:last-child) {
+  margin-bottom: 3em;
+}
+
+.sidebarsection ul,
+.sidebarsection ol {
+  padding-left: 1.5em;
+}
+
+.sidebar-section > *:not(p):not(ul):not(ol):not(blockquote) {
+  margin-top: 10px;
+}
+
+/* Sidebar Blockquote: */
+
+.sidebarsection blockquote {
+  background: rgba(222, 9, 9, 0);
+  padding: 15px;
+  margin: 1em 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sidebarsection blockquote > *:first-child {
+  margin-top: 0;
+}
+
+.sidebarsection blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Site Button: */
+
+.sitebutton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sitebutton textarea {
+  font-family: monospace;
+  font-size: 0.7em;
+}
+
+/* -------------------------------------------------------- */
+/* FOOTER */
+/* -------------------------------------------------------- */
+
+footer {
+  grid-area: footer;
+  border: var(--border);
+  border-radius: var(--roundborders);
+  overflow: hidden;
+  font-size: 0.75em;
+  padding: 15px;
+  background: var(--content-background-color);
+  display: flex;
+  justify-content: center;
+}
+
+/* -------------------------------------------------------- */
+/* NAVIGATION */
+/* -------------------------------------------------------- */
+
+nav {
+  margin-bottom: 3em;
+}
+
+nav .sidebariutitle {
+  margin-bottom: 0.5em;
+}
+
+nav ul {
+  margin: 0 -5px;
+  padding: 0;
+  list-style: none;
+  user-select: none;
+}
+
+nav ul li {
+  margin-bottom: 0;
+}
+
+nav > ul li > a,
+nav > ul li > strong {
+  display: inline-block;
+}
+
+nav > ul li > a,
+nav > ul li > details summary,
+nav > ul li > strong {
+  padding: 5px 10px;
+}
+
+nav > ul li > a.active,
+nav > ul li > details.active summary {
+  font-weight: bold;
+}
+
+nav ul summary {
+  cursor: pointer;
+}
+
+nav ul ul li > a {
+  padding-left: 30px;
+}
+
+/* NAVIGATION IN HEADER */
+
+header nav {
+  margin-bottom: 0;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+header nav ul li {
+  position: relative;
+}
+
+header nav ul li:first-child > a {
+  padding-left: 0;
+}
+
+header nav ul li:last-child > a {
+  padding-right: 0;
+}
+
+/* Subnavigation (Drop-Down): */
+
+header nav ul ul {
+  background: var(--content-background-color);
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 10px;
+  padding: 0.5em;
+  z-index: 1;
+  border: var(--border);
+  min-width: 100%;
+  box-shadow: 0px 1px 5px rgba(0,0,0,0.2);
+}
+
+header nav ul li:hover ul,
+header nav ul li:focus-within ul {
+  display: block;
+}
+
+header nav ul li strong {
+  color: var(--link-color);
+  text-decoration: underline;
+  font-weight: normal;
+}
+
+header nav ul ul li a {
+  display: block;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* -------------------------------------------------------- */
+/* CONTENT */
+/* -------------------------------------------------------- */
+
+main {
+  line-height: 1.5;
+}
+
+main a,
+main a:visited {
+  color: var(--link-color);
+}
+
+main a:hover,
+main a:focus {
+  color: var(--link-color-hover);
+  text-decoration-style: wavy;
+}
+
+main p,
+main .image,
+main .full-width-image,
+main .two-columns {
+  margin: 0.75em 0;
+}
+
+main ol,
+main ul {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+main ol li,
+main ul li {
+  margin-bottom: 0.2em;
+  line-height: 1.3;
+}
+
+main ol {
+  padding-left: 2em;
+}
+
+main blockquote {
+  background: rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  margin: 1em 0;
+  border-radius: 10px;
+}
+
+main pre {
+  margin: 1em 0 1.5em;
+}
+
+main code {
+  text-transform: none;
+}
+
+main center {
+  margin: 1em 0;
+  padding: 0 1em;
+}
+
+main hr {
+  border: 0;
+  border-top: var(--border);
+  margin: 1.5em 0;
+}
+
+/* HEADINGS: */
+
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+  font-family: var(--heading-font);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+main h1:first-child,
+main h2:first-child,
+main h3:first-child,
+main h4:first-child,
+main h5:first-child,
+main h6:first-child {
+  margin-top: 0;
+}
+
+main h1 {
+  font-size: 1.5em;
+}
+
+main h2 {
+  font-size: 1.4em;
+}
+
+main h3 {
+  font-size: 1.3em;
+}
+
+main h4 {
+  font-size: 1.2em;
+}
+
+main h5 {
+  font-size: 1.1em;
+}
+
+main h6 {
+  font-size: 1em;
+}
+
+/* COLUMNS: */
+
+.two-columns {
+  display: flex;
+}
+
+.two-columns > * {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+.two-columns > *:first-child {
+  padding-right: 0.75em;
+}
+
+.two-columns > *:last-child {
+  padding-left: 0.75em;
+}
+
+/* -------------------------------------------------------- */
+/* CONTENT IMAGES */
+/* -------------------------------------------------------- */
+
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+}
+
+.full-width-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.images {
+  display: flex;
+  width: calc(100% + 5px + 5px);
+  margin-left: -5px;
+  margin-right: -5px;
+}
+
+.images img {
+  width: 100%;
+  height: auto;
+  padding: 5px;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------- */
+/* ACCESSIBILITY */
+/* -------------------------------------------------------- */
+
+/* please do not remove this. */
+
+#skip-to-content-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  line-height: 1;
+  font-size: 1.25rem;
+  background-color: var(--content-background-color);
+  color: var(--text-color);
+  transform: translateY(-3rem);
+  transition: transform 0.1s ease-in;
+  z-index: 99999999999;
+}
+
+#skip-to-content-link:focus,
+#skip-to-content-link:focus-within {
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------- */
+/* MOBILE RESPONSIVE */
+/* -------------------------------------------------------- */
+
+/* CSS Code for devices < 800px */
+@media (max-width: 800px) {
+  body {
+    font-size: 14px;
+  }
+
+  .layout {
+    width: 100%;
+    grid-template: "header" auto  "leftSidebar" auto "main" auto "footer" auto / 1fr;
+    /* Confused by the grid? Check out my tutorial: https://petrapixel.neocities.org/coding/positioning-tutorial#grid */
+  }
+
+  
+  .right-sidebar { 
+    display: none;
+  }
+
+  aside {
+    border-bottom: 1px solid;
+    padding: 9px;
+    font-size: 0.9em;
+  }
+
+  
+  nav {
+    padding: 0;
+  }
+
+  nav > ul {
+    padding-top: 0.5em;
+  }
+
+  nav > ul li > a,
+  nav > ul li > details summary,
+  nav > ul li > strong {
+    padding: 0.5em;
+  }
+
+  main {
+    max-height: none;
+    padding: 15px;
+  }
+
+  .images {
+    flex-wrap: wrap;
+  }
+
+  .images img {
+    width: 100%;
+  }
+
+  #skip-to-content-link {
+    font-size: 1rem;
+  }
+}
